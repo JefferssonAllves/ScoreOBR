@@ -25,8 +25,7 @@ SECRET_KEY = 'django-insecure-lesx5*0sj#eva4qt)jg3d9lgdmf(zr5a_a6fg13q*yhmr&i4i#
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
-
+ALLOWED_HOSTS = ["127.0.0.1", "localhost", "192.168.0.4"]
 
 # Application definition
 
@@ -40,6 +39,8 @@ INSTALLED_APPS = [
 
     #MY APPS
     'home',
+    'score',
+    'equipes',
 ]
 
 MIDDLEWARE = [
@@ -130,3 +131,7 @@ MEDIA_ROOT = join(BASE_DIR, 'media')
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+
+LOGIN_REDIRECT_URL = '/home/'
+LOGIN_URL = '/accounts/login/'
+LOGOUT_REDIRECT_URL = '/accounts/login/'

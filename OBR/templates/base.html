@@ -1,15 +1,31 @@
 {% load static %}
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-br">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <link rel="stylesheet" href="{% static 'css/style.css' %}">
   <link rel="shortcut icon" href="{% static 'img/icon.svg' %}" type="image/x-icon">
+
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+  {% block 'style' %}{% endblock %}
   <title>OBR - PB</title>
 </head>
 <body>
+  <header>
+    <a href="{% url 'home' %}"><img id="header-logo" src="{% static 'img/icon.svg' %}" alt="logo obr"></a>
+    <section class="header-section">
+      <a class="header-button" href="{% url 'home' %}">Pagina Inicial</a>
+      <a class="header-button" href="{% url 'score' %}">Pontuador</a>
+      <a class="header-button" href="{% url 'equipes' %}">Equipes</a>
+    </section>
+  </header>
 
+  <main class="main-section">
+    {% block 'main' %}{% endblock %}
+  </main>
+  <footer>
+    <p>jeffersson.dev@gmail.com</p>
+  </footer>
 </body>
 </html>
